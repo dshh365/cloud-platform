@@ -1,0 +1,26 @@
+server:
+  port: 9202
+
+spring:
+  application:
+    name: cloud-job
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 127.0.0.1:8848
+        namespace: dev
+        group: DEFAULT_GROUP
+  config:
+    import: optional:nacos:spring.yml
+
+xxl:
+  job:
+    admin:
+      addresses: http://127.0.0.1:8088/xxl-job-admin
+    executor:
+      appname: cloud-job
+      port: 9999
+
+logging:
+  level:
+    com.cloud.job: debug
